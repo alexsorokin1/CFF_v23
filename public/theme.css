@@ -1,0 +1,216 @@
+.entry-card { position: relative; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 37px;
+  padding: 7px 11px;
+  border: 1px solid #dce5d8;
+  border-radius: 9px;
+  background: #f3f6ee;
+  color: #34513c;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.theme-toggle:hover { border-color: #a0bc72; }
+.theme-icon { font-size: 16px; line-height: 1; }
+#use-receipt-date { margin-top: 8px; }
+.settlement-panel { margin: 0 0 16px; }
+.bulk-bill-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 15px; }
+.bulk-bill-form .field { margin: 0; }
+.bills-panel button.bill-receipt { display: block; padding: 2px 0; background: transparent; color: inherit; text-decoration: underline; }
+#settlement-headline { margin: 0 0 12px; font-size: clamp(18px, 3vw, 26px); font-weight: 800; }
+#settlement-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#settlement-breakdown strong, #settlement-breakdown span { display: block; }
+#settlement-breakdown span { margin-top: 4px; font-size: 12px; }
+#settlement-unassigned:empty { display: none; }
+.bills-panel .bill-edit-row { grid-template-columns: 36px minmax(60px, 1fr) minmax(70px, 145px) minmax(100px, 160px) auto; }
+.bill-payer select, .purchase-payer select {
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #849687;
+  border-radius: 8px;
+  padding: 7px;
+}
+.purchase-payer { display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 6px; margin-top: 6px; }
+.purchase-payer select { font-size: 11px; padding: 3px 5px; }
+@media (max-width: 550px) {
+  .bills-panel .bill-edit-row { grid-template-columns: 32px minmax(70px, 1fr) minmax(92px, 1fr); }
+  .bill-payer { grid-column: 2; }
+  #settlement-breakdown { grid-template-columns: 1fr; }
+}
+.transaction button.receipt-link {
+  padding: 6px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.modal.receipt-viewer {
+  width: fit-content;
+  max-width: min(94vw, 860px);
+  max-height: 94dvh;
+  padding: 16px;
+  overflow: auto;
+}
+.receipt-viewer .modal-header { gap: 18px; }
+.receipt-viewer h2 { margin: 0; font-size: 18px; }
+.receipt-viewer .close { flex: none; cursor: pointer; }
+.receipt-viewer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78dvh;
+  margin: 12px auto 0;
+  object-fit: contain;
+}
+.receipt-viewer img[hidden] { display: none; }
+.receipt-viewer [role="status"]:empty { display: none; }
+#receipt-items {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #849687;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.receipt-preview { margin-top: 9px; font-size: 11px; color: #5d7758; }
+.receipt-preview summary { cursor: pointer; font-weight: 800; }
+.receipt-preview pre {
+  max-height: 150px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f3f6ee;
+  color: #3e5944;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.entry-theme {
+  position: absolute;
+  top: 29px;
+  right: 29px;
+  border-color: #3d584c;
+  background: #1a3029;
+  color: #deebd3;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e8f0e8;
+  background: #101a19;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app,
+:root[data-theme="dark"] .main { background: #101a19; }
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .mobile-nav {
+  background: #17241f;
+  border-color: #30443a;
+}
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .section-summary,
+:root[data-theme="dark"] .modal {
+  background: #1c2b25;
+  border-color: #35493d;
+  color: #e8f0e8;
+}
+:root[data-theme="dark"] .hero { background: #244337; }
+:root[data-theme="dark"] .page-heading p:last-child,
+:root[data-theme="dark"] .month-picker,
+:root[data-theme="dark"] .stat p,
+:root[data-theme="dark"] .stat span,
+:root[data-theme="dark"] .transaction small,
+:root[data-theme="dark"] .bill-edit-row small,
+:root[data-theme="dark"] .hint,
+:root[data-theme="dark"] .subtle,
+:root[data-theme="dark"] .modal p:not(.eyebrow):not(.form-hint),
+:root[data-theme="dark"] .form-hint,
+:root[data-theme="dark"] .receipt-picker small {
+  color: #a9bbad;
+}
+:root[data-theme="dark"] .eyebrow { color: #a3bd85; }
+:root[data-theme="dark"] .modal p strong { color: #e6efdf; }
+:root[data-theme="dark"] .bill-row,
+:root[data-theme="dark"] .bill-edit-row,
+:root[data-theme="dark"] .transaction { border-color: #34483c; }
+:root[data-theme="dark"] .cat-icon,
+:root[data-theme="dark"] .bill-icon {
+  background: #354d36;
+  color: #ddedbd;
+}
+:root[data-theme="dark"] .category-track { background: #34483c; }
+:root[data-theme="dark"] .empty {
+  border-color: #48604d;
+  color: #b1c2b3;
+}
+:root[data-theme="dark"] .text-link,
+:root[data-theme="dark"] .receipt-link { color: #c4dc82; }
+:root[data-theme="dark"] .btn-outline,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .close {
+  background: #283b2f;
+  color: #e4f1dc;
+  border-color: #4a654d;
+}
+:root[data-theme="dark"] .month-picker input,
+:root[data-theme="dark"] .bill-edit-row input,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .money-input {
+  background: #14221d;
+  color: #eaf2e9;
+  border-color: #4a5f4f;
+}
+:root[data-theme="dark"] .money-input input { background: transparent; }
+:root[data-theme="dark"] input::placeholder { color: #819687; }
+:root[data-theme="dark"] .bill-edit-row button {
+  background: #3c5835;
+  color: #e4f2c3;
+}
+:root[data-theme="dark"] .delete-btn {
+  background: #49332f;
+  color: #f0b6a3;
+}
+:root[data-theme="dark"] .receipt-picker {
+  background: #233a2c;
+  border-color: #829f63;
+}
+:root[data-theme="dark"] .receipt-picker>span,
+:root[data-theme="dark"] .receipt-status { color: #d4e9a5; }
+:root[data-theme="dark"] .receipt-status { background: #344a2b; }
+:root[data-theme="dark"] .scan-details { color: #b5c8ab; }
+:root[data-theme="dark"] .scan-details pre {
+  background: #14221d;
+  color: #c3d3c1;
+}
+:root[data-theme="dark"] .receipt-preview { color: #bdd4af; }
+:root[data-theme="dark"] .receipt-preview pre {
+  background: #14221d;
+  color: #d3e4d2;
+}
+:root[data-theme="dark"] .entry-art { background: #39533f; }
+:root[data-theme="dark"] .entry-art:before,
+:root[data-theme="dark"] .entry-art:after { border-color: #728d6b55; }
+:root[data-theme="dark"] .entry-art p { color: #d2e6c8; }
+:root[data-theme="dark"] .art-circle {
+  background: #b8d36c;
+  box-shadow: 30px 35px 0 #142a2055;
+}
+:root[data-theme="dark"] .art-circle span { color: #263f31; }
+:root[data-theme="dark"] .art-circle span+span { color: #85503d; }
+
+@media (max-width: 700px) {
+  .topbar .theme-label { display: none; }
+  .topbar .theme-toggle { min-width: 37px; padding: 7px; }
+  .entry-theme { top: 20px; right: 20px; }
+}

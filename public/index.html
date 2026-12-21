@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <title>CFF — Cheap Fucks Factory</title>
+  <script>try{const t=localStorage.getItem('cff-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+  <link rel="stylesheet" href="./app.css?v=23">
+  <link rel="stylesheet" href="./theme.css?v=23">
+  <link rel="stylesheet" href="./cyber.css?v=23">
+  <script src="./app.js?v=23" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <section id="entry" class="entry-screen">
+    <div class="entry-card">
+      <button class="theme-toggle entry-theme" type="button" data-theme-toggle aria-label="Switch color theme"><span class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button>
+      <div class="brand-mark">C<span>F</span>F<span class="dot">.</span></div>
+      <p class="eyebrow">CHEAP FUCKS FACTORY</p>
+      <h1>Household<br><span>finances</span></h1>
+      <p class="entry-copy">Track spending, split bills and see what you can save.</p>
+      <div class="profile-options">
+        <button id="new-account" class="profile-option"><span class="avatar avatar-alex">+</span><span><strong>I’m new here</strong><small>Choose my name and password</small></span><span class="arrow">↗</span></button>
+        <button id="existing-account" class="profile-option"><span class="avatar avatar-galik">↳</span><span><strong>I already have an account</strong><small>Sign in to my dashboard</small></span><span class="arrow">↗</span></button>
+      </div>
+
+    </div>
+    <div class="entry-art" aria-hidden="true"><div class="art-trace"></div><div class="art-circle"><span>CFF<span>.</span></span></div></div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small">C<span>F</span>F<span class="dot">.</span></div><div>CHEAP FUCKS<br>FACTORY</div></div>
+      <div class="side-section">YOUR SPACE</div>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="expenses"><span>↗</span> My spending</button>
+      <button class="nav-item" data-view="bills"><span>▤</span> Shared bills</button>
+      <div class="sidebar-bottom"><div class="side-user"><span id="side-avatar" class="avatar avatar-alex">A</span><span><strong id="side-name">Alex</strong><small>Personal profile</small></span></div><button id="switch-user" class="switch" type="button">Sign out ↗</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">CFF<span>.</span></div><div class="top-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button><label class="month-picker">Viewing <input id="month" type="month"></label><button id="add-expense-top" class="btn btn-primary">+ Add spending</button></div></header>
+      <div class="content">
+        <section id="view-overview" class="view">
+          <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Hey, <span id="hello-name">Alex</span> <span class="wave">✳</span></h1><p>Here’s where your money is going this month.</p></div><button id="edit-salary" class="btn btn-outline">Edit salary</button></div>
+          <div class="hero"><div><p class="hero-label">AVAILABLE TO SAVE THIS MONTH</p><div id="hero-savings" class="hero-value">—</div><p id="hero-caption" class="hero-caption">Salary minus your spending and your half of shared bills.</p></div><div class="hero-graphic" aria-hidden="true"><div class="hero-ring"><span>↗</span></div></div></div>
+          <div class="stats"><div class="stat"><p>Take home pay</p><strong id="stat-salary">—</strong><span id="stat-salary-note">For this month</span></div><div class="stat"><p>My spending</p><strong id="stat-personal">—</strong><span id="stat-transactions">0 transactions</span></div><div class="stat"><p>My share of bills</p><strong id="stat-bills">—</strong><span>50% of shared bills</span></div></div>
+          <section class="panel settlement-panel" aria-labelledby="settlement-title"><div class="panel-head"><h2 id="settlement-title">Monthly settlement</h2><span id="settlement-month" class="subtle"></span><button id="refresh-settlement" class="text-link" type="button">Refresh summary</button></div><p id="settlement-headline" aria-live="polite"></p><div id="settlement-breakdown"></div><p id="settlement-unassigned" class="hint"></p><p id="transfer-status" class="hint" aria-live="polite"></p><div class="transfer-actions"><button id="transfer-sent" class="btn btn-primary hidden" type="button">Mark as sent</button><button id="transfer-confirm" class="btn btn-primary hidden" type="button">Confirm receipt</button><button id="transfer-cancel" class="btn btn-outline hidden" type="button">Cancel pending transfer</button></div><details id="transfer-history" class="transfer-history hidden"><summary>Confirmed payments</summary><ul id="transfer-history-list"></ul></details></section><section class="panel meeting-panel" aria-labelledby="bill-meeting-title">
+  <div class="panel-head"><h2 id="bill-meeting-title">Bill review meeting</h2></div>
+  <p id="bill-meeting-status" aria-live="polite"></p>
+  <form id="bill-meeting-form" class="meeting-form">
+    <label class="field"><span>Date and time <small id="bill-meeting-zone"></small></span><input id="bill-meeting-time" type="datetime-local" required></label>
+    <button id="bill-meeting-save" type="submit" class="btn btn-primary">Schedule meeting</button>
+    <button id="bill-meeting-cancel" type="button" class="btn btn-outline hidden">Cancel meeting</button>
+  </form>
+</section><div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><p class="eyebrow">THE BREAKDOWN</p><h2>Spending by category</h2></div></div><div id="category-list" class="category-list"></div></section><section class="panel"><div class="panel-head"><div><p class="eyebrow">HOUSEHOLD</p><h2>Shared bill snapshot</h2></div><button class="text-link" data-go="bills">Manage ↗</button></div><div id="bill-snapshot"></div></section></div>
+          <section class="panel recent-panel"><div class="panel-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent spending</h2></div><button class="text-link" data-go="expenses">View all ↗</button></div><div id="recent-list"></div></section>
+        </section>
+        <section id="view-expenses" class="view hidden"><div class="page-heading"><div><p class="eyebrow">PERSONAL PROFILE</p><h1>My spending</h1><p>Personal and household transactions for the selected month.</p></div><button id="add-expense-page" class="btn btn-primary">+ Add spending</button></div><div class="section-summary"><div><span>Your share this month</span><strong id="expense-total">—</strong></div><div><span>Transactions</span><strong id="expense-count">0</strong></div></div><section class="panel table-panel"><div class="panel-head"><h2>Transactions</h2><select id="spending-month" aria-label="Months with spending"><option value="">Months with spending</option></select></div><div id="expense-list"></div></section></section>
+        <section id="view-bills" class="view hidden"><div class="page-heading"><div><p class="eyebrow">SPLIT DOWN THE MIDDLE</p><h1>Shared bills</h1><p>Enter the actual amount for each month. CFF splits it equally.</p></div></div><div class="section-summary"><div><span>Total household bills</span><strong id="bill-total">—</strong></div><div><span>Your share</span><strong id="bill-half">—</strong></div></div><section class="panel bills-panel"><div class="panel-head"><div><p class="eyebrow">THIS MONTH</p><h2>Bill amounts</h2></div><span class="subtle">Edit any amount below</span></div><form id="bulk-bill-form" class="bulk-bill-form"><label class="field"><span>Mark all entered bills for this month as paid by</span><select id="bulk-bill-payer" required><option value="">Choose who paid</option></select></label><button id="bulk-bill-submit" class="btn btn-outline" type="submit">Apply to all bills</button></form><div id="bill-list"></div></section><section id="gmail-panel" class="panel recent-panel" aria-labelledby="gmail-panel-heading"><div class="panel-head"><h2 id="gmail-panel-heading">Bills from Gmail</h2><button id="gmail-sync-now" class="btn btn-outline hidden" type="button">Check now</button></div><p class="hint" id="gmail-status" role="status"></p><ul id="gmail-imports"></ul></section></section>
+      </div>
+    </main>
+    <nav class="mobile-nav"><button class="active" data-view="overview">▦<span>Overview</span></button><button data-view="expenses">↗<span>Spending</span></button><button data-view="bills">▤<span>Bills</span></button><button id="mobile-switch" type="button">↪<span>Sign out</span></button></nav>
+  </div>
+
+  <dialog id="salary-dialog" class="modal"><form id="salary-form" method="dialog"><div class="modal-header"><p class="eyebrow">FIRST THINGS FIRST</p><button type="button" class="close" data-close="salary-dialog" aria-label="Close">×</button></div><h2>What’s your take home pay?</h2><p>Enter your monthly salary after taxes for <strong id="salary-month-label"></strong>. You can update it later.</p><label class="field"><span>Monthly salary after taxes</span><div class="money-input"><span id="salary-currency">₪</span><input id="salary-amount" type="number" min="0" max="100000000" step="0.01" placeholder="0.00" required></div></label><button class="btn btn-primary full" type="submit">Continue to dashboard ↗</button></form></dialog>
+  <dialog id="login-dialog" class="modal"><form id="login-form" method="dialog"><div class="modal-header"><p class="eyebrow">WELCOME BACK</p><button type="button" class="close" data-close="login-dialog" aria-label="Close">×</button></div><h2>Sign in</h2><p>Enter your name and password to open your dashboard.</p><label class="field"><span>Name</span><input id="login-name" maxlength="30" autocomplete="username" required></label><label class="field"><span>Password</span><input id="login-password" type="password" autocomplete="current-password" required></label><button class="btn btn-primary full" type="submit">Sign in ↗</button></form></dialog>
+  <dialog id="register-dialog" class="modal"><form id="register-form" method="dialog"><div class="modal-header"><p class="eyebrow">YOUR OWN SPACE</p><button type="button" class="close" data-close="register-dialog" aria-label="Close">×</button></div><h2>Create your account</h2><p>Choose the name you want to use in CFF and a personal password.</p><label class="field"><span>Your name</span><input id="register-name" minlength="2" maxlength="30" autocomplete="username" required placeholder="e.g. Alex"></label><label class="field"><span>Password</span><input id="register-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label><label class="field"><span>Confirm password</span><input id="register-confirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label><button class="btn btn-primary full" type="submit">Create account ↗</button></form></dialog>
+  <dialog id="expense-dialog" class="modal"><form id="expense-form" method="dialog"><div class="modal-header"><p class="eyebrow">ADD A TRANSACTION</p><button type="button" class="close" data-close="expense-dialog" aria-label="Close">×</button></div><h2>New spending</h2><p>Fill this in, or photograph a receipt to start a draft.</p><label class="field"><span>Spending type</span><select id="expense-scope"><option value="personal">Personal</option><option value="household">Household purchase</option><option value="bill">Shared bill</option></select></label><label id="expense-bill-field" class="field hidden"><span>Bill</span><select id="expense-bill-type"><option value="">Choose a bill</option><option value="rent">Rent</option><option value="water">Water</option><option value="electricity">Electricity</option><option value="internet">Internet</option><option value="gas">Gas</option><option value="groceries">Groceries</option><option value="other">Other (describe it)</option></select></label><label id="scanner-picker" class="field hidden"><span>Receipt scanner</span><select id="receipt-scanner"><option value="local">Local OCR</option><option value="gemini">Gemini (sends photo to Google)</option></select></label><label class="receipt-picker"><input id="receipt-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><span>▧</span><strong>Photograph or upload a receipt</strong><small>Reads English and Hebrew</small></label><div id="receipt-status" class="receipt-status hidden" role="status"></div><button id="use-receipt-date" class="btn btn-outline hidden" type="button"></button><label id="receipt-preview" class="field hidden"><span>Items bought</span><textarea id="receipt-items" rows="3" maxlength="8100" dir="auto" placeholder="One item per line"></textarea></label><div class="form-grid"><label class="field"><span>Amount</span><div class="money-input"><span id="expense-currency">₪</span><input id="expense-amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></div></label><label class="field"><span>Date</span><input id="expense-date" type="date" required></label></div><label id="expense-payer-field" class="field hidden"><span>Paid by</span><select id="expense-payer"></select></label><label id="expense-category-field" class="field"><span>Category</span><select id="expense-category"><option value="shopping">Shopping</option><option value="going out">Going out</option><option value="groceries">Groceries</option><option value="transport">Transport</option><option value="health">Health</option><option value="unexpected">Unexpected</option><option value="other">Other</option></select></label><label id="expense-note-field" class="field"><span id="expense-note-label">Merchant or note</span><input id="expense-note" maxlength="120" placeholder="What was it for?"></label><p class="form-hint">Please check scanned details before saving.</p><button id="save-spending" class="btn btn-primary full" type="submit">Save spending ↗</button></form></dialog>
+  <dialog id="receipt-viewer" class="modal receipt-viewer" aria-labelledby="receipt-viewer-title">
+    <div class="modal-header">
+      <h2 id="receipt-viewer-title">Receipt photo</h2>
+      <button type="button" class="close" data-close="receipt-viewer" aria-label="Close receipt">×</button>
+    </div>
+    <div id="receipt-viewer-status" role="status"></div>
+    <img id="receipt-viewer-image" alt="Uploaded receipt" hidden>
+  </dialog>
+</body>
+</html>

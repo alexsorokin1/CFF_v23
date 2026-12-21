@@ -1,0 +1,11 @@
+{
+  "name": "cff-savings",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cheap Fucks Factory household savings tracker",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
