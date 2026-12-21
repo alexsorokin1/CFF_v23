@@ -20,9 +20,10 @@ pipeline {
                     env.CFF_IMAGE = sh(returnStdout: true, script: '''#!/usr/bin/env bash
 set -euo pipefail
 commit=$(git rev-parse HEAD)
-if [[ -n "$RELEASE_TAG" ]]; then
-  [[ "$RELEASE_TAG" =~ ^v[0-9]+([.][0-9]+){0,2}$ ]] || { echo 'Enter a release tag like v23 or v23.1.' >&2; exit 2; }
-  commit=$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}") || { echo 'Tag unavailable. Make sure you pushed it and Jenkins fetches tags in its Git checkout.' >&2; exit 2; }
+release_tag=${RELEASE_TAG:-}
+if [[ -n "$release_tag" ]]; then
+  [[ "$release_tag" =~ ^v[0-9]+([.][0-9]+){0,2}$ ]] || { echo 'Enter a release tag like v23 or v23.1.' >&2; exit 2; }
+  commit=$(git rev-parse --verify "refs/tags/$release_tag^{commit}") || { echo 'Tag unavailable. Make sure you pushed it and Jenkins fetches tags in its Git checkout.' >&2; exit 2; }
 fi
 mkdir -p .jenkins-out
 source_dir=$(mktemp -d "$PWD/.jenkins-out/source.XXXXXXXX")
@@ -32,7 +33,7 @@ image="cff:git-${commit:0:12}"
 printf 'commit=%s\nimage=%s\n' "$commit" "$image" > .jenkins-out/release.txt
 printf '%s\n' "$image"
 ''').trim()
-                    currentBuild.description = "${env.CFF_IMAGE} · ${params.DEPLOY_TARGET}"
+                    currentBuild.description = "${env.CFF_IMAGE} · ${params.DEPLOY_TARGET ?: 'none'}"
                 }
             }
         }
@@ -53,7 +54,7 @@ bash ci/test-image.sh "$CFF_IMAGE" "$(cat .jenkins-out/source-dir)" | tee .jenki
             }
         }
         stage('Deploy to Unraid') {
-            when { expression { params.DEPLOY_TARGET != 'none' } }
+            when { expression { params.DEPLOY_TARGET in ['lab', 'production'] } }
             steps {
                 withCredentials([file(credentialsId: 'cff-unraid-known-hosts', variable: 'CFF_KNOWN_HOSTS')]) {
                     sshagent(credentials: ['cff-unraid-ssh']) {
